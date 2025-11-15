@@ -27,10 +27,13 @@ class Colors:
     """ANSI color codes for terminal output"""
     RESET = '\033[0m'
     BOLD = '\033[1m'
-    WHITE_BG = '\033[47m'
-    BLACK_BG = '\033[40m'
-    WHITE_TEXT = '\033[97m'
-    BLACK_TEXT = '\033[30m'
+    WHITE_BG = '\033[47m'  # Light gray/white background
+    BLACK_BG = '\033[40m'  # Black background
+    WHITE_TEXT = '\033[97m'  # Bright white text
+    BLACK_TEXT = '\033[30m'  # Black text
+    # High contrast colors for pieces
+    WHITE_PIECE = '\033[94m'  # Bright blue for white pieces (visible on both backgrounds)
+    BLACK_PIECE = '\033[91m'  # Bright red for black pieces (visible on both backgrounds)
     GREEN = '\033[92m'
     YELLOW = '\033[93m'
     BLUE = '\033[94m'
@@ -107,14 +110,20 @@ class ChessBoard:
                 piece = self.board[row][col]
                 piece_symbol = self.get_piece_symbol(piece)
                 
-                # Set text color based on piece
+                # Set text color based on piece - use high contrast colors
                 if piece != ' ':
-                    text_color = Colors.WHITE_TEXT if piece.isupper() else Colors.BLACK_TEXT
+                    # White pieces (uppercase) use blue, black pieces (lowercase) use red
+                    # These colors are visible on both light and dark squares
+                    text_color = Colors.WHITE_PIECE if piece.isupper() else Colors.BLACK_PIECE
                 else:
+                    # Empty squares use subtle colors
                     text_color = Colors.BLACK_TEXT if is_light else Colors.WHITE_TEXT
                 
-                # Print square
-                print(f"{bg_color}{text_color} {piece_symbol} {Colors.RESET}", end='')
+                # Print square with bold pieces for better visibility
+                if piece != ' ':
+                    print(f"{bg_color}{Colors.BOLD}{text_color} {piece_symbol} {Colors.RESET}", end='')
+                else:
+                    print(f"{bg_color}{text_color} {piece_symbol} {Colors.RESET}", end='')
             
             print(f" {Colors.BOLD}{8 - row}{Colors.RESET}")
         
